@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Français B1–B2</title>
+<meta name="claude:search" content="A French exam study app for B1–B2 level with sections for language in use, reading, listening, writing and vocabulary. You read traps and rules, do gap fills, word formation, reading texts and spoken listening tracks, write timed texts with a word counter and checker, and flip vocabulary flashcards, plus topic packs and a countdown with a mock exam. It is styled like a blue Paris street sign with metro-line colour badges.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3a8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Français">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--ink:light-dark(#121a33,#eef1fa);--mute:light-dark(#5a6383,#a7b0cf);--blue:#1b3a8c;--blue2:light-dark(#e9eefb,#16234d);--card:light-dark(#f4f6fc,#131e42);--line:light-dark(#d9deee,#26335e);--red:#e3242b;--ok:light-dark(#0b7a55,#4fd1a1);--bad:light-dark(#c4161c,#ff7a7f);--frame:#2f6b4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1100px;margin:0 auto}
+.mute{color:var(--mute)}
+b{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,env(safe-area-inset-left,0px));max-width:1140px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:6px 12px 6px 6px;border-radius:999px;min-height:44px;font-weight:600}
+nav a.on{background:rgba(255,255,255,.16)}
+.dot{min-width:30px;padding:0 4px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif;color:#fff;flex:none;border:2px solid #fff}
+</style>
+<nav><div class="in" id="nav">
+  <a href="#home" data-v="home"><span class="dot" style="background:#0c1430">F</span>Accueil</a>
+  <a href="#langue" data-v="langue"><span class="dot" style="background:#1f5fbf">G</span>Langue</a>
+  <a href="#lecture" data-v="lecture"><span class="dot" style="background:#e3242b">L</span>Lecture</a>
+  <a href="#ecoute" data-v="ecoute"><span class="dot" style="background:#0e8a6a">É</span>Écoute</a>
+  <a href="#ecriture" data-v="ecriture"><span class="dot" style="background:#f2a900;color:#121a33">R</span>Rédaction</a>
+  <a href="#vocab" data-v="vocab"><span class="dot" style="background:#8a3fb8">V</span>Vocabulaire</a>
+  <a href="#themes" data-v="themes"><span class="dot" style="background:#5a6383">T</span>Thèmes</a>
+  <a href="#examen" data-v="examen"><span class="dot" style="background:#e3242b">DS</span>18 déc</a>
+</div></nav>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{font-size:17px;max-width:34em;color:#dfe6fb}
+.sign{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 0 rgba(0,0,0,.22))}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hb button{background:#fff;color:var(--blue);border:0;font-weight:600}
+.hb button.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.sign{max-width:440px}}
+</style>
+
+<main id="app"></main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.card h3{display:flex;gap:10px;align-items:center}
+.unit{display:flex;flex-direction:column;gap:6px;text-align:left;height:auto;padding:18px;border-radius:14px;align-items:flex-start}
+.unit b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.bar{height:6px;border-radius:3px;background:var(--line);width:100%;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
+.trap{border-left:0}
+.trap .no{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.trap .yes{color:var(--ok)}
+.trap .yes b{background:light-dark(#dff5ea,#123a2e);padding:0 3px;border-radius:4px}
+.sec{margin-top:clamp(28px,4vw,44px)}
+.search{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}
+.kv .w1{font-weight:600}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--blue2);color:var(--ink);font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;font-size:18px;gap:10px}
+details ul{margin:.2em 0 1em;padding-left:1.2em}
+/* practice */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 10px;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--blue)}
+.opts label.good{border-color:var(--ok);background:light-dark(#e3f6ee,#0f3428)}
+.opts label.wrong{border-color:var(--bad);background:light-dark(#fde8e8,#3d1418)}
+.tin{width:100%;max-width:420px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.fb{margin-top:8px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb .r{font-weight:700}.fb .r.ok{color:var(--ok)}.fb .r.ko{color:var(--bad)}
+.score{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.score .big{font:700 30px "Barlow Condensed",sans-serif;margin-left:auto}
+.text p{font-size:17px;max-width:68ch}
+.text .lab{font:700 18px "Barlow Condensed",sans-serif;color:var(--red);margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.textcol{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:900px){.textcol{position:static;max-height:none}}
+.back{background:none;border:0;padding:0;color:var(--blue);font-weight:600;min-height:44px}
+:root[data-theme=dark] .back{color:#9db4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:#9db4ff}}
+/* player */
+.player{background:#0e8a6a;color:#fff;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.player button{background:#fff;color:#0b5e48;border:0;font-weight:700}
+.wave{display:flex;gap:3px;align-items:center;height:36px;flex:1;min-width:120px}
+.wave i{flex:1;background:rgba(255,255,255,.55);border-radius:2px}
+.wave.on i{animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{to{transform:scaleY(.3)}}
+/* flashcard */
+.fc{min-height:240px;border-radius:18px;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:28px;cursor:pointer;border:6px solid var(--frame);box-shadow:inset 0 0 0 3px #fff}
+.fc .f{font:700 clamp(28px,5vw,40px)/1.1 "Barlow Condensed",sans-serif}
+.fc .b{font-size:19px;margin-top:12px;color:#dfe6fb}
+.fcb{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.fcb .ok{background:var(--ok);color:#fff;border:0;font-weight:600}
+textarea{width:100%;min-height:320px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);line-height:1.6;resize:vertical}
+.stat{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin:10px 0}
+.stat .n{font:700 34px "Barlow Condensed",sans-serif}
+.flag{padding:10px 14px;border-radius:10px;background:light-dark(#fff4dc,#3a2c08);margin:8px 0;font-size:15px}
+.flag.g{background:light-dark(#e3f6ee,#0f3428)}
+footer{color:var(--mute);font-size:14px}
+</style>
+
+<footer class="band"><div class="w">Practice texts and recordings were written for this app. The exam format shown is the usual Austrian standardised Matura (SRP) layout. Check the exact task counts and word ranges with your teacher. Progress is saved on this device only.</div></footer>
+
+<script src="content.js"></script>
+<script src="topics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
